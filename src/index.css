@@ -1,0 +1,264 @@
+/* src/index.css */
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+  color: #f5f5ff;
+  background-color: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.2) 0, transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(94, 234, 212, 0.15) 0, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(129, 140, 248, 0.25) 0, transparent 55%),
+    #020617;
+  background-attachment: fixed;
+  color: #e5e7eb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Container utama */
+.space-app {
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header */
+.space-header {
+  text-align: center;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+.space-header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(129, 140, 248, 0.7);
+}
+
+.space-header p {
+  margin: 0;
+  color: #cbd5f5;
+  font-size: 0.95rem;
+}
+
+/* Layout main */
+.space-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .space-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Panel */
+.space-panel {
+  background: rgba(15, 23, 42, 0.92);
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    0 18px 45px rgba(15, 23, 42, 0.9),
+    0 0 40px rgba(129, 140, 248, 0.3);
+  padding: 1.25rem 1.5rem 1.5rem;
+  backdrop-filter: blur(18px);
+}
+
+.space-panel h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bfdbfe;
+}
+
+/* Form */
+.space-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.space-input,
+.space-textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.space-input::placeholder,
+.space-textarea::placeholder {
+  color: #64748b;
+}
+
+.space-input:focus,
+.space-textarea:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Button */
+.space-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: radial-gradient(circle at 0 0, #22d3ee, #6366f1);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.6);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+.space-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 35px rgba(79, 70, 229, 0.8);
+}
+
+.space-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.6);
+}
+
+.space-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.space-button-secondary {
+  margin-top: 0.4rem;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  box-shadow: none;
+}
+
+.space-button.small {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.space-button.small.danger {
+  background: linear-gradient(to right, #f97373, #ef4444);
+}
+
+/* Panel header list */
+.space-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+/* Badge */
+.mission-badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.9);
+  color: #e5e7ff;
+  background: radial-gradient(circle at 0 0, rgba(79, 70, 229, 0.7), transparent);
+}
+
+/* Grid mission */
+.missions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .missions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mission-card {
+  position: relative;
+  padding: 0.9rem 0.9rem 0.8rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.85);
+}
+
+.mission-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.mission-title {
+  font-size: 0.98rem;
+  margin: 0;
+  color: #e5e7ff;
+}
+
+.mission-tag {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(30, 64, 175, 0.9);
+  color: #bfdbfe;
+}
+
+.mission-body {
+  margin: 0.1rem 0 0.7rem;
+  font-size: 0.85rem;
+  color: #cbd5f5;
+}
+
+.mission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+/* Empty state */
+.space-empty {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Footer */
+.space-footer {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #9ca3af;
+}
